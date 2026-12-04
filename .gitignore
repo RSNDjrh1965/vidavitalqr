@@ -1,0 +1,3 @@
+# Instrucciones locales de Claude Code (bucket S3 y reglas de seguridad).
+# Solo viven en la computadora del dueño: nunca se suben a GitHub ni a Netlify.
+CLAUDE.md
