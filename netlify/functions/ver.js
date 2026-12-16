@@ -82,6 +82,7 @@ const TEXTOS = {
     contactos: 'Contactos de emergencia',
     telefono: 'Tel.',
     llamar: 'Llamar',
+    ejemploBanner: 'Ejemplo con datos ficticios: así se ve la ficha cuando alguien escanea un código.',
     sinDatos: 'Sin datos registrados.',
     botonPdf: 'Ver ficha completa (PDF)',
     notaOriginal: 'Texto ingresado por el usuario, tal como fue escrito.',
@@ -122,6 +123,7 @@ const TEXTOS = {
     contactos: 'Emergency contacts',
     telefono: 'Phone',
     llamar: 'Call',
+    ejemploBanner: 'Sample with fictitious data: this is how the record looks when someone scans a code.',
     sinDatos: 'No data on file.',
     botonPdf: 'View full record (PDF)',
     notaOriginal: 'Text entered by the user, shown exactly as written.',
@@ -158,6 +160,7 @@ const TEXTOS = {
     contactos: "Contacts d'urgence",
     telefono: 'Tél.',
     llamar: 'Appeler',
+    ejemploBanner: 'Exemple avec des données fictives : voici le rendu de la fiche lorsqu\'on scanne un code.',
     sinDatos: 'Aucune donnée enregistrée.',
     botonPdf: 'Voir la fiche complète (PDF)',
     notaOriginal: "Texte saisi par l'utilisateur, affiché tel quel.",
@@ -194,6 +197,7 @@ const TEXTOS = {
     contactos: 'Contatos de emergência',
     telefono: 'Tel.',
     llamar: 'Ligar',
+    ejemploBanner: 'Exemplo com dados fictícios: é assim que a ficha aparece quando alguém escaneia um código.',
     sinDatos: 'Sem dados registrados.',
     botonPdf: 'Ver ficha completa (PDF)',
     notaOriginal: 'Texto inserido pelo usuário, exibido como foi escrito.',
@@ -337,7 +341,7 @@ function paginaVisor(datos) {
         const btnLlamarHtml = (c.telefono ? telefonosDe(c.telefono) : [])
           .map((n) => `<a class="btnLlamar" href="tel:${escapeHtml(n.href)}"><span data-i18n="llamar"></span> (${escapeHtml(n.mask)})</a>`)
           .join('');
-        return `<div class="contacto"><strong>${escapeHtml(c.nombre || '')}</strong>${c.parentesco ? ` — ${escapeHtml(c.parentesco)}` : ''}${btnLlamarHtml || (c.telefono ? `<br><span class="etiqueta" data-i18n="telefono"></span> ${escapeHtml(c.telefono)}` : '')}</div>`;
+        return `<div class="contacto"><strong>${escapeHtml(c.nombre || '')}</strong>${c.parentesco ? ` — ${escapeHtml(c.parentesco)}` : ''}${btnLlamarHtml ? `<br>${btnLlamarHtml}` : (c.telefono ? `<br><span class="etiqueta" data-i18n="telefono"></span> ${escapeHtml(c.telefono)}` : '')}</div>`;
       }).join('')
     : `<p class="valor-libre" data-i18n="sinDatos"></p>`;
 
@@ -354,6 +358,7 @@ function paginaVisor(datos) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VidaVitalQR — ${escapeHtml(datos.nombreCompleto || '')}</title>
+${datos.esEjemplo ? '<meta name="robots" content="noindex">' : ''}
 <style>
   :root{ --ink:#12282B; --ink-soft:#2C4247; --paper:#F7F4EE; --card:#FFFFFF; --teal-deep:#1F4448; --signal:#C1552F; --line:#DAD3C4; --muted:#5E6C68; }
   *{box-sizing:border-box;}
@@ -378,7 +383,7 @@ function paginaVisor(datos) {
   .dato .valor{min-width:0;}
   .nota{color:var(--muted);font-size:0.78rem;margin:6px 0 0;font-style:italic;}
   .contacto{padding:8px 0;border-top:1px solid var(--line);font-size:0.95rem;}
-  .btnLlamar{display:inline-block;margin:8px 0 0 10px;background:var(--signal);color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:8px;font-size:0.85rem;}
+  .btnLlamar{display:inline-block;margin:8px 8px 0 0;background:var(--signal);color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:8px;font-size:0.85rem;}
   .btnPdf{display:block;text-align:center;margin-top:22px;background:var(--signal);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;}
   .avisoFooter{color:var(--muted);font-size:0.8rem;text-align:center;margin-top:16px;}
   .ubicPrompt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px;text-align:center;}
@@ -392,6 +397,7 @@ function paginaVisor(datos) {
   .pieMarca .pieFrase{margin:0 0 14px;font-size:0.9rem;font-weight:700;color:var(--teal-deep);}
   .pieMarca .pieBoton{display:inline-block;background:var(--teal-deep);color:#fff;text-decoration:none;font-weight:700;font-size:0.88rem;padding:10px 20px;border-radius:8px;}
   .oculto{display:none !important;}
+  .bannerEjemplo{background:#FFF3CD;border:1px solid #E6CF85;color:#5C4A0B;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:0.85rem;font-weight:700;text-align:center;line-height:1.45;}
   .splashMarca{position:fixed;inset:0;background:var(--paper);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.5s ease;}
   .splashMarca img{width:180px;max-width:55vw;height:auto;opacity:0;transform:scale(0.72);transition:transform 0.6s cubic-bezier(.2,.9,.3,1.3), opacity 0.5s ease;}
   .splashMarca.activo img{opacity:1;transform:scale(1);}
@@ -410,6 +416,7 @@ function paginaVisor(datos) {
     <button data-lang="pt">PT</button>
   </div>
   <div class="card">
+    ${datos.esEjemplo ? '<div class="bannerEjemplo" data-i18n="ejemploBanner"></div>' : ''}
     ${fotoHtml}
     <h1 data-i18n="${esTipoMascota ? 'tituloMascota' : (esTipoObjeto ? 'tituloObjeto' : 'tituloPersona')}"></h1>
     <p class="subtitulo" data-i18n="subtitulo"></p>
@@ -424,7 +431,7 @@ function paginaVisor(datos) {
     </div>
     ${(datos.pdfUrl && !estaVencida) ? `<a class="btnPdf" id="btnPdf" href="${escapeHtml(datos.pdfUrl)}" target="_blank" rel="noopener" data-i18n="botonPdf"></a>` : ''}
   </div>
-  <div class="ubicPrompt" id="ubicPrompt">
+  <div class="ubicPrompt${datos.esEjemplo ? ' oculto' : ''}" id="ubicPrompt">
     <p data-i18n="ubicPreguntaTexto"></p>
     <div class="fila">
       <button type="button" class="btnSi" id="btnUbicSi" data-i18n="btnUbicSi"></button>
@@ -700,6 +707,23 @@ exports.handler = async (event) => {
   // con el folio tal cual llegaba, y si llegaba en minúsculas no encontraba la ficha aunque sí
   // existiera. ----
   const folioMayus = folio.toUpperCase();
+
+  // ---- 2026-12-16: ficha de EJEMPLO para la portada (/v/EJEMPLO). Datos totalmente ficticios; no
+  // lee nada de S3, no tiene folio real (por eso no envía ningún aviso de escaneo) y no pregunta
+  // por la ubicación. Los teléfonos son números inexistentes (0000...) para que ningún botón
+  // "Llamar" marque a una persona real. ----
+  if (folioMayus === 'EJEMPLO') {
+    return { statusCode: 200, headers, body: paginaVisor({
+      folio: '',
+      esEjemplo: true,
+      nombreCompleto: 'María Fernández Rojas',
+      datosVisor: { sangre: 'O+', pais: 'Costa Rica', comentarios: 'Alérgica a la penicilina. Diabetes tipo 2: toma metformina 850 mg dos veces al día.' },
+      contactos: [
+        { nombre: 'Carlos Fernández', parentesco: 'Esposo', telefono: '0000-0001' },
+        { nombre: 'Ana Rojas', parentesco: 'Hija', telefono: '0000-0002' },
+      ],
+    }) };
+  }
   const carpetaPreferida = folioMayus.startsWith('VVMASCOTA') ? 'mascotas' : (folioMayus.startsWith('VVOBJETO') ? 'objetos' : (folioMayus.startsWith('VVITALQR') ? 'personas' : null));
   const rutasPosibles = carpetaPreferida
     ? [`${carpetaPreferida}/datos/${folioMayus}.json`, `datos/${folioMayus}.json`]
