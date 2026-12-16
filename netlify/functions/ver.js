@@ -213,10 +213,10 @@ const TEXTOS = {
 };
 
 // ---- número de teléfono enmascarado para el botón de llamar: solo se ven los últimos 3
-// dígitos (ej: "*****000"), a petición explícita de James — el número completo del contacto
-// de emergencia no debe quedar visible en el botón, aunque sí puede seguir viéndose completo
-// en el texto de la ficha (más abajo, donde ya se mostraba). El enlace `tel:` del botón sí usa
-// el número completo por dentro, para que la llamada funcione igual. ----
+// dígitos (ej: "*****000"), a petición explícita de James. 2026-12-16: tampoco se muestra ya el
+// número completo en el texto de la ficha (antes sí); en pantalla solo queda el botón enmascarado.
+// El enlace `tel:` del botón sí usa el número completo por dentro, para que la llamada funcione
+// igual. Ojo: el PDF completo de la ficha sigue llevando el número. ----
 function maskTelefono(telefono) {
   const digitos = String(telefono || '').replace(/\D/g, '');
   if (!digitos) return '';
@@ -324,7 +324,9 @@ function paginaVisor(datos) {
     .map(([clave, valor]) => `<div class="dato"><span class="etiqueta" data-i18n="${clave}"></span><span class="valor">${escapeHtml(valor)}</span></div>`)
     .join('');
 
-  const paisHtml = dv.pais ? `<div class="dato"><span class="etiqueta" data-i18n="pais"></span><span class="valor">${escapeHtml(dv.pais)}</span></div>` : '';
+  // 2026-12-16: el país se muestra con mayúscula inicial en cada palabra ("costa rica" -> "Costa Rica").
+  const paisTexto = String(dv.pais || '').trim().split(/\s+/).filter(Boolean).map((w, i) => { const l = w.toLowerCase(); return (i > 0 && ['de', 'del', 'la', 'las', 'los', 'y', 'e', 'of', 'the', 'and', 'du', 'des', 'da', 'do', 'dos'].includes(l)) ? l : l.charAt(0).toUpperCase() + l.slice(1); }).join(' ');
+  const paisHtml = paisTexto ? `<div class="dato"><span class="etiqueta" data-i18n="pais"></span><span class="valor">${escapeHtml(paisTexto)}</span></div>` : '';
 
   const comentariosHtml = dv.comentarios
     ? `<div class="bloque"><h3 data-i18n="comentarios"></h3><p class="valor-libre">${escapeHtml(dv.comentarios)}</p><p class="nota" data-i18n="notaOriginal"></p></div>`
@@ -335,7 +337,7 @@ function paginaVisor(datos) {
         const btnLlamarHtml = (c.telefono ? telefonosDe(c.telefono) : [])
           .map((n) => `<a class="btnLlamar" href="tel:${escapeHtml(n.href)}"><span data-i18n="llamar"></span> (${escapeHtml(n.mask)})</a>`)
           .join('');
-        return `<div class="contacto"><strong>${escapeHtml(c.nombre || '')}</strong>${c.parentesco ? ` — ${escapeHtml(c.parentesco)}` : ''}${c.telefono ? `<br><span class="etiqueta" data-i18n="telefono"></span> ${escapeHtml(c.telefono)}` : ''}${btnLlamarHtml}</div>`;
+        return `<div class="contacto"><strong>${escapeHtml(c.nombre || '')}</strong>${c.parentesco ? ` — ${escapeHtml(c.parentesco)}` : ''}${btnLlamarHtml || (c.telefono ? `<br><span class="etiqueta" data-i18n="telefono"></span> ${escapeHtml(c.telefono)}` : '')}</div>`;
       }).join('')
     : `<p class="valor-libre" data-i18n="sinDatos"></p>`;
 

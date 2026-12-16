@@ -118,6 +118,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   @media(min-width:641px) and (max-width:900px){.grid.cols4{grid-template-columns:repeat(2,1fr);}}
   .contact-rows{display:flex;flex-direction:column;gap:14px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);}
   .field{display:flex;flex-direction:column;gap:5px;}
+  .req-note{background:#FBEFE8;border:1px solid #E7C3AE;border-left:5px solid #C1552F;border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:13.5px;line-height:1.55;color:#12282B;}
+  .req-note strong{color:#A8431F;}
+  .field.req > label::after{content:" *";color:#C1552F;font-weight:800;}
+  .field.req > input{border-color:#C1552F;box-shadow:0 0 0 2px rgba(193,85,47,.14);}
+  details.extra-archivos > summary{cursor:pointer;font-weight:600;color:var(--navy);padding:6px 0;}
+  details.extra-archivos[open] > summary{margin-bottom:10px;}
   .field.full{grid-column:1/-1;}
   label{font-size:12px;font-weight:600;color:var(--navy-light);letter-spacing:.3px;}
   input,select,textarea{
@@ -373,6 +379,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </div>
 
 <!-- Datos personales -->
+<p class="req-note no-print" data-i18n-html="reqNote"><strong>Solo los campos marcados con * son obligatorios</strong> para continuar con la compra. Todo lo demás es opcional y puede completarlo más adelante, con calma.</p>
 <div class="section">
 <h2><em>1</em><span data-i18n="h2DatosPersonales">Datos personales</span></h2>
 <div class="grid">
@@ -424,7 +431,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </div>
 <p class="hint" style="margin-top:14px;" data-i18n="hintCorreoObligatorio">El correo del contacto 1 es obligatorio: ahí se enviará el código de acceso (folio y PIN) cada vez que se cree o actualice esta ficha, y también un aviso automático cada vez que alguien escanee el código QR. Cualquier información importante relacionada con la ficha se enviará a este correo.</p>
 <div class="grid cols3">
-<div class="field no-print"><label data-i18n="lblCorreoTitular">Correo del titular (obligatorio)</label><input type="email" id="correoTitular" placeholder="correo@ejemplo.com" required></div>
+<div class="field no-print req"><label data-i18n="lblCorreoTitular">Correo del titular (obligatorio)</label><input type="email" id="correoTitular" placeholder="correo@ejemplo.com" required></div>
 </div>
 <p class="hint no-print" data-i18n="hintCorreoTitular">Este es el correo de la persona titular de la ficha (quien la paga). A este correo se enviarán los avisos de vencimiento y renovación anual — distinto de los correos de los contactos de emergencia de arriba.</p>
 <div class="field no-print" id="colorField" style="margin:6px 0 14px">
@@ -442,10 +449,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </div>
 <div class="contact-rows">
 <div class="grid cols4">
-<div class="field"><label data-i18n="lblContacto1">Nombre de contacto 1</label><input type="text" id="contacto1"></div>
-<div class="field"><label data-i18n="lblTelefono">Teléfono</label><input type="tel" id="telcontacto1"></div>
+<div class="field req"><label data-i18n="lblContacto1">Nombre de contacto 1</label><input type="text" id="contacto1"></div>
+<div class="field req"><label data-i18n="lblTelefono">Teléfono</label><input type="tel" id="telcontacto1"></div>
 <div class="field"><label data-i18n="lblParentesco">Parentesco</label><input type="text" id="parentesco1"></div>
-<div class="field no-print"><label data-i18n="lblCorreoObligatorio">Correo (obligatorio)</label><input type="email" id="emailcontacto1" placeholder="correo@ejemplo.com" required></div>
+<div class="field no-print req"><label data-i18n="lblCorreoObligatorio">Correo (obligatorio)</label><input type="email" id="emailcontacto1" placeholder="correo@ejemplo.com" required></div>
 </div>
 <div class="grid cols4">
 <div class="field"><label data-i18n="lblContacto2">Nombre de contacto 2</label><input type="text" id="contacto2"></div>
@@ -472,31 +479,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <td><input type="text" class="med-dose" placeholder="Dosis / frecuencia" data-i18n-ph="medDosePh"></td>
 <td class="rowbtn"><button type="button" class="med-remove" title="Quitar" data-i18n-title="quitar">✕</button></td>
 </tr>
-<tr>
-<td><input type="text" class="med-name" placeholder="Nombre del medicamento" data-i18n-ph="medNamePh"></td>
-<td><input type="text" class="med-dose" placeholder="Dosis / frecuencia" data-i18n-ph="medDosePh"></td>
-<td class="rowbtn"><button type="button" class="med-remove" title="Quitar" data-i18n-title="quitar">✕</button></td>
-</tr>
-<tr>
-<td><input type="text" class="med-name" placeholder="Nombre del medicamento" data-i18n-ph="medNamePh"></td>
-<td><input type="text" class="med-dose" placeholder="Dosis / frecuencia" data-i18n-ph="medDosePh"></td>
-<td class="rowbtn"><button type="button" class="med-remove" title="Quitar" data-i18n-title="quitar">✕</button></td>
-</tr>
-<tr>
-<td><input type="text" class="med-name" placeholder="Nombre del medicamento" data-i18n-ph="medNamePh"></td>
-<td><input type="text" class="med-dose" placeholder="Dosis / frecuencia" data-i18n-ph="medDosePh"></td>
-<td class="rowbtn"><button type="button" class="med-remove" title="Quitar" data-i18n-title="quitar">✕</button></td>
-</tr>
-<tr>
-<td><input type="text" class="med-name" placeholder="Nombre del medicamento" data-i18n-ph="medNamePh"></td>
-<td><input type="text" class="med-dose" placeholder="Dosis / frecuencia" data-i18n-ph="medDosePh"></td>
-<td class="rowbtn"><button type="button" class="med-remove" title="Quitar" data-i18n-title="quitar">✕</button></td>
-</tr>
-<tr>
-<td><input type="text" class="med-name" placeholder="Nombre del medicamento" data-i18n-ph="medNamePh"></td>
-<td><input type="text" class="med-dose" placeholder="Dosis / frecuencia" data-i18n-ph="medDosePh"></td>
-<td class="rowbtn"><button type="button" class="med-remove" title="Quitar" data-i18n-title="quitar">✕</button></td>
-</tr>
 </tbody>
 </table>
 <button type="button" class="add-row no-print" id="addMedRow" data-i18n="btnAgregarMed">+ Agregar medicamento</button>
@@ -505,12 +487,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <!-- Adjuntos -->
 <div class="section no-print">
 <h2><em>4</em><span data-i18n="h2Archivos">Archivos importantes (.jpg)</span></h2>
+<details class="extra-archivos"><summary data-i18n="summArchivos">Agregar archivos (opcional)</summary>
 <p class="hint" data-i18n="hintArchivos">Documento de identidad, carné de seguro, récipes médicos, etc. — solo imágenes .jpg. Cada archivo se agrega como una página adicional dentro del PDF.</p>
 <div class="drop" id="drop">
 <div data-i18n="dropText">📎 Arrastra tus archivos .jpg aquí o haz clic para seleccionarlos</div>
 <input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg" multiple>
 </div>
 <ul class="filelist" id="fileList"></ul>
+</details>
 </div>
 
 <!-- Páginas de adjuntos (usadas para generar el PDF) -->
@@ -632,6 +616,10 @@ const TEXTOS_FICHA = {
     lblCiudad: 'Ciudad / Cantón', optSeleccioneCanton: 'Seleccione un cantón…',
     lblDistrito: 'Distrito', distritoPh: 'Ej. Carmen', optSeleccioneCantonPrimero: 'Seleccione un cantón primero…',
     lblSenales: 'Otras señales', senalesPh: 'Referencias de ubicación',
+    alertContacto1Nombre: 'El nombre del contacto de emergencia 1 es obligatorio.',
+    alertContacto1Tel: 'El teléfono del contacto de emergencia 1 es obligatorio (mínimo 6 dígitos).',
+    reqNote: '<strong>Solo los campos marcados con * son obligatorios</strong> para continuar con la compra. Todo lo demás es opcional y puede completarlo más adelante, con calma.',
+    summArchivos: 'Agregar archivos (opcional)',
     hintCorreoObligatorio: 'El correo del contacto 1 es obligatorio: ahí se enviará el código de acceso (folio y PIN) cada vez que se cree o actualice esta ficha, y también un aviso automático cada vez que alguien escanee el código QR. Cualquier información importante relacionada con la ficha se enviará a este correo.',
     lblCorreoTitular: 'Correo del titular (obligatorio)',
     lblColorTarjeta: 'Color de fondo de su identificador (opcional)',
@@ -727,6 +715,10 @@ const TEXTOS_FICHA = {
     lblCiudad: 'City / County', optSeleccioneCanton: 'Select a county…',
     lblDistrito: 'District', distritoPh: 'E.g. Carmen', optSeleccioneCantonPrimero: 'Select a county first…',
     lblSenales: 'Other landmarks', senalesPh: 'Location references',
+    alertContacto1Nombre: 'The name of emergency contact 1 is required.',
+    alertContacto1Tel: 'The phone number of emergency contact 1 is required (at least 6 digits).',
+    reqNote: '<strong>Only fields marked with * are required</strong> to continue with the purchase. Everything else is optional and can be completed later, at your own pace.',
+    summArchivos: 'Add files (optional)',
     hintCorreoObligatorio: 'Contact 1\'s email is required: the access code (folio and PIN) will be sent there every time this card is created or updated, along with an automatic alert every time someone scans the QR code. Any important information related to the card will be sent to this email.',
     lblCorreoTitular: 'Owner\'s email (required)',
     lblColorTarjeta: 'Background color of your ID card (optional)',
@@ -821,6 +813,10 @@ const TEXTOS_FICHA = {
     lblCiudad: 'Ville / Canton', optSeleccioneCanton: 'Sélectionnez un canton…',
     lblDistrito: 'District', distritoPh: 'Ex. Carmen', optSeleccioneCantonPrimero: 'Sélectionnez d\'abord un canton…',
     lblSenales: 'Autres repères', senalesPh: 'Références de localisation',
+    alertContacto1Nombre: 'Le nom du contact d\'urgence 1 est obligatoire.',
+    alertContacto1Tel: 'Le téléphone du contact d\'urgence 1 est obligatoire (au moins 6 chiffres).',
+    reqNote: '<strong>Seuls les champs marqués d\'un * sont obligatoires</strong> pour poursuivre l\'achat. Tout le reste est facultatif et peut être complété plus tard, à votre rythme.',
+    summArchivos: 'Ajouter des fichiers (facultatif)',
     hintCorreoObligatorio: 'L\'e-mail du contact 1 est obligatoire : le code d\'accès (folio et PIN) y sera envoyé à chaque création ou mise à jour de cette fiche, ainsi qu\'une alerte automatique chaque fois que quelqu\'un scanne le code QR. Toute information importante liée à la fiche sera envoyée à cet e-mail.',
     lblCorreoTitular: 'E-mail du titulaire (obligatoire)',
     lblColorTarjeta: 'Couleur de fond de votre carte d\'identification (facultatif)',
@@ -915,6 +911,10 @@ const TEXTOS_FICHA = {
     lblCiudad: 'Cidade / Município', optSeleccioneCanton: 'Selecione um município…',
     lblDistrito: 'Distrito', distritoPh: 'Ex. Carmen', optSeleccioneCantonPrimero: 'Selecione um município primeiro…',
     lblSenales: 'Outros sinais', senalesPh: 'Referências de localização',
+    alertContacto1Nombre: 'O nome do contato de emergência 1 é obrigatório.',
+    alertContacto1Tel: 'O telefone do contato de emergência 1 é obrigatório (mínimo 6 dígitos).',
+    reqNote: '<strong>Apenas os campos marcados com * são obrigatórios</strong> para continuar com a compra. Todo o resto é opcional e pode ser preenchido mais tarde, com calma.',
+    summArchivos: 'Adicionar arquivos (opcional)',
     hintCorreoObligatorio: 'O e-mail do contato 1 é obrigatório: nele será enviado o código de acesso (folio e PIN) sempre que esta ficha for criada ou atualizada, além de um aviso automático sempre que alguém escanear o código QR. Qualquer informação importante relacionada à ficha será enviada a esse e-mail.',
     lblCorreoTitular: 'E-mail do titular (obrigatório)',
     lblColorTarjeta: 'Cor de fundo do seu identificador (opcional)',
@@ -2767,6 +2767,14 @@ var VVColor = (function () {
   pintar();
 })();
 
+(function(){
+  const p=$('pais'); if(!p) return;
+  const peq=new Set(['de','del','la','las','los','y','e','of','the','and','du','des','da','do','dos']);
+  p.addEventListener('blur',function(){
+    p.value=p.value.trim().split(/\s+/).map((w,i)=>{const l=w.toLowerCase();return(i>0&&peq.has(l))?l:l.charAt(0).toUpperCase()+l.slice(1);}).join(' ');
+  });
+})();
+
 $('btnEmail').addEventListener('click', async () => {
   if (!emailValido($('correoTitular').value)) {
     alert(T().alertEmailTitularInvalido);
@@ -2776,6 +2784,16 @@ $('btnEmail').addEventListener('click', async () => {
   if (!emailValido($('emailcontacto1').value)) {
     alert(T().alertEmailInvalido);
     $('emailcontacto1').focus();
+    return;
+  }
+  if (($('contacto1').value || '').trim().length < 2) {
+    alert(T().alertContacto1Nombre);
+    $('contacto1').focus();
+    return;
+  }
+  if (($('telcontacto1').value || '').replace(/\D/g, '').length < 6) {
+    alert(T().alertContacto1Tel);
+    $('telcontacto1').focus();
     return;
   }
 
